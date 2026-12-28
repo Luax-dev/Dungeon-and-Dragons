@@ -6,7 +6,7 @@ var isOpen = false
 func interact():
 	if isOpen == false:
 		animated_sprite_2d.play("open")
-		await  animated_sprite_2d.animation_finished
+		await animated_sprite_2d.animation_finished
 		isOpen = true
 	else:
 		animated_sprite_2d.play("close")
