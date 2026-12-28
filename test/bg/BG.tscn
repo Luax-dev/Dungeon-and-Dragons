@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cgk3vekjeyveh"]
+
+[ext_resource type="Texture2D" uid="uid://27oml65fhaf4" path="res://img/test/2507426_orig.jpg" id="1_7rxs2"]
+[ext_resource type="PackedScene" uid="uid://bw4it1erj3ltv" path="res://test/caracter/Caracter.tscn" id="2_u531n"]
+
+[node name="Bg" type="Node2D" unique_id=186683707]
+
+[node name="2507426Orig" type="Sprite2D" parent="." unique_id=893054871]
+position = Vector2(2315.0002, 1467)
+scale = Vector2(4.5789995, 3.8519998)
+texture = ExtResource("1_7rxs2")
+
+[node name="Caracter" parent="." unique_id=1534843741 instance=ExtResource("2_u531n")]
+position = Vector2(1046, 2245)

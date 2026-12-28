@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bc7tfjw3m0ka"]
+
+[ext_resource type="Texture2D" uid="uid://xdmkhwcknryj" path="res://img/test/images.jpg" id="1_r5pnc"]
+[ext_resource type="PackedScene" uid="uid://d3uv85b7ie0qj" path="res://test/floor/Floor.tscn" id="3_5u27c"]
+[ext_resource type="PackedScene" uid="uid://bv5v4j1mxqqq2" path="res://test/Player/Player.tscn" id="3_6qa06"]
+
+[node name="Level1" type="Node2D" unique_id=587525736]
+
+[node name="Images" type="Sprite2D" parent="." unique_id=1082625439]
+position = Vector2(5659.0005, 3566.0005)
+scale = Vector2(20, 20)
+texture = ExtResource("1_r5pnc")
+
+[node name="Player" parent="." unique_id=1087630258 instance=ExtResource("3_6qa06")]
+position = Vector2(474, 6411)
+
+[node name="Floor" parent="." unique_id=606281987 instance=ExtResource("3_5u27c")]
+position = Vector2(771, 6823)
+
+[node name="Floor2" parent="." unique_id=797310609 instance=ExtResource("3_5u27c")]
+position = Vector2(2858, 6449)
+
+[node name="Floor3" parent="." unique_id=1983336059 instance=ExtResource("3_5u27c")]
+position = Vector2(3284, 4478)
+
+[node name="Floor4" parent="." unique_id=1573988583 instance=ExtResource("3_5u27c")]
+position = Vector2(4979, 5019)
+
+[node name="Floor5" parent="." unique_id=497232952 instance=ExtResource("3_5u27c")]
+position = Vector2(6126, 6274)
+
+[node name="Floor6" parent="." unique_id=328898871 instance=ExtResource("3_5u27c")]
+position = Vector2(5262, 4061)
+
+[node name="Floor7" parent="." unique_id=1336367433 instance=ExtResource("3_5u27c")]
+position = Vector2(4540, 5753)

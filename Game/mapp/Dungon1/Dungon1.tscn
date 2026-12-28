@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cv5bphl7f0pwu"]
+
+[ext_resource type="Texture2D" uid="uid://dv37qrba0lsmo" path="res://img/room/misspompadour-grau-mit-schwarz-farbe-wand-ansicht.jpg" id="1_68v2y"]
+[ext_resource type="PackedScene" uid="uid://crj5ay1f5jfga" path="res://Game/object/Player/Player.tscn" id="2_jwuma"]
+[ext_resource type="PackedScene" uid="uid://danp338ty7vnw" path="res://Game/object/Chest/Chest.tscn" id="3_jwuma"]
+
+[node name="Dungon1" type="Node2D" unique_id=1200421995]
+
+[node name="MisspompadourGrauMitSchwarzFarbeWandAnsicht" type="Sprite2D" parent="." unique_id=452010128]
+position = Vector2(1038, 1007)
+texture = ExtResource("1_68v2y")
+
+[node name="Chest" parent="." unique_id=2032952936 instance=ExtResource("3_jwuma")]
+position = Vector2(1598, 218)
+
+[node name="Player" parent="." unique_id=1968810887 instance=ExtResource("2_jwuma")]
+position = Vector2(675, 1190)

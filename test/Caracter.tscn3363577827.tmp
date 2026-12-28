@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bw4it1erj3ltv"]
+
+[ext_resource type="Script" uid="uid://dtu2u13fqbwtg" path="res://test/caracter.gd" id="1_e1500"]
+[ext_resource type="Texture2D" uid="uid://ds5s52mqlp13n" path="res://img/test/original.jpg" id="1_xml70"]
+
+[node name="Caracter" type="Node2D" unique_id=1534843741]
+script = ExtResource("1_e1500")
+
+[node name="Original" type="Sprite2D" parent="." unique_id=934176251]
+position = Vector2(-1, 0)
+scale = Vector2(0.21197917, 0.39843753)
+texture = ExtResource("1_xml70")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=982845692]
