@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://dc07bd8g120il"]
+
+[ext_resource type="Texture2D" uid="uid://cxipd2lndheod" path="res://img/game/objects/Barrel/JustBox-AllBox2.png" id="1_3sv3b"]
+[ext_resource type="Script" uid="uid://blg1nifm4ows1" path="res://Game/object/Barrel/barrel.gd" id="1_nwo14"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nwo14"]
+atlas = ExtResource("1_3sv3b")
+region = Rect2(0, 0, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yr7ct"]
+atlas = ExtResource("1_3sv3b")
+region = Rect2(0, 0, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3a44l"]
+atlas = ExtResource("1_3sv3b")
+region = Rect2(300, 0, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cf68j"]
+atlas = ExtResource("1_3sv3b")
+region = Rect2(600, 0, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ppg04"]
+atlas = ExtResource("1_3sv3b")
+region = Rect2(0, 300, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4y5dy"]
+atlas = ExtResource("1_3sv3b")
+region = Rect2(300, 300, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fbbbf"]
+atlas = ExtResource("1_3sv3b")
+region = Rect2(600, 300, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1x2vc"]
+atlas = ExtResource("1_3sv3b")
+region = Rect2(0, 600, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eibvc"]
+atlas = ExtResource("1_3sv3b")
+region = Rect2(300, 600, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gg2cu"]
+atlas = ExtResource("1_3sv3b")
+region = Rect2(600, 600, 300, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vlcjy"]
+atlas = ExtResource("1_3sv3b")
+region = Rect2(600, 600, 300, 300)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eibvc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nwo14")
+}],
+"loop": 1,
+"name": &"Full",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yr7ct")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3a44l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cf68j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ppg04")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4y5dy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fbbbf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1x2vc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eibvc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gg2cu")
+}],
+"loop": 0,
+"name": &"bracking",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vlcjy")
+}],
+"loop": 1,
+"name": &"brocken",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gg2cu"]
+radius = 91.08787
+
+[sub_resource type="GDScript" id="GDScript_3sv3b"]
+script/source = "extends CollisionShape2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3sv3b"]
+radius = 107.563934
+
+[sub_resource type="GDScript" id="GDScript_yr7ct"]
+script/source = "extends CollisionShape2D
+
+@export var hittabel = true
+@export var interactabel = false
+"
+
+[node name="Barrel" type="Area2D" unique_id=1830298750]
+script = ExtResource("1_nwo14")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=800969293]
+position = Vector2(6, 7)
+scale = Vector2(0.685, 0.685)
+sprite_frames = SubResource("SpriteFrames_eibvc")
+animation = &"Full"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2022621299]
+
+[node name="Hittbox" type="CollisionShape2D" parent="StaticBody2D" unique_id=368473091]
+position = Vector2(-1, 1)
+shape = SubResource("CircleShape2D_gg2cu")
+script = SubResource("GDScript_3sv3b")
+
+[node name="Hittabel" type="CollisionShape2D" parent="." unique_id=1838475600]
+light_mask = 2
+visibility_layer = 2
+shape = SubResource("CircleShape2D_3sv3b")
+debug_color = Color(0.9055029, 0.00013418854, 0.7481071, 0.41960785)
+script = SubResource("GDScript_yr7ct")

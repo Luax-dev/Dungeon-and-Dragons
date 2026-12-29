@@ -19,7 +19,7 @@ func _process(delta: float) -> void:
 func get_input() -> void:
 	if canMove:
 		var input_direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-		print(str(input_direction))
+		
 		velocity = input_direction * speed
 		
 		if velocity.x < 0 || velocity.x > 0 || velocity.y < 0 || velocity.y > 0:

@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://05hk30q8pqke" path="res://img/game/Player/Player Main/Swordsman_lvl1_attack_without_shadow.png" id="5_g7sef"]
 [ext_resource type="Script" uid="uid://cawtfpgdqo7oa" path="res://Game/object/Player/interaction_controler.gd" id="6_lwwyp"]
 [ext_resource type="Texture2D" uid="uid://cdmo5pdmmiftg" path="res://img/game/Player/Swordsman_lvl1_Walk_without_shadow.png" id="7_wx652"]
+[ext_resource type="FontFile" uid="uid://bvm7osvol3nf" path="res://img/game/Player/MetalMania-Regular.ttf" id="8_w0i7s"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2d2c6"]
 atlas = ExtResource("2_g3gv1")
@@ -1207,11 +1208,12 @@ debug_color = Color(0.69413364, 0.49611992, 7.70092e-07, 0.41960785)
 
 [node name="Label" type="Label" parent="InteractionControler" unique_id=249572066]
 z_index = 100
-offset_left = -154.0
-offset_top = 78.0
-offset_right = 155.0
-offset_bottom = 189.0
-theme_override_font_sizes/font_size = 48
+offset_left = -152.0
+offset_top = 69.0
+offset_right = 157.0
+offset_bottom = 180.0
+theme_override_fonts/font = ExtResource("8_w0i7s")
+theme_override_font_sizes/font_size = 59
 text = "E to Interact "
 horizontal_alignment = 1
 vertical_alignment = 1

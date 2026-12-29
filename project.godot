@@ -288,6 +288,8 @@ joypads/ignore_joypad_on_unfocused_application=true
 
 [layer_names]
 
+2d_render/layer_1="Interac"
+2d_render/layer_2="Bracke"
 2d_physics/layer_1="Interactable"
 
 [physics]
