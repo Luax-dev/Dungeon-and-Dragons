@@ -1,13 +1,15 @@
 [gd_scene format=3 uid="uid://crj5ay1f5jfga"]
 
-[ext_resource type="Script" uid="uid://dmfwow7nq8g7" path="res://Game/object/Player/player.gd" id="1_nj1ay"]
+[ext_resource type="Script" uid="uid://dmfwow7nq8g7" path="res://Game/scr/player.gd" id="1_nj1ay"]
 [ext_resource type="Texture2D" uid="uid://fajt1n36rms" path="res://img/game/Player/Player Main/Swordsman_lvl1_Idle_without_shadow.png" id="2_g3gv1"]
 [ext_resource type="Texture2D" uid="uid://dthoakri4qjcl" path="res://img/game/Player/Player Main/Swordsman_lvl1_Walk_Attack_without_shadow.png" id="3_wx652"]
 [ext_resource type="Texture2D" uid="uid://cfh3rd7m22ysy" path="res://img/game/Player/Player Main/Swordsman_lvl1_Run_without_shadow.png" id="4_w0i7s"]
 [ext_resource type="Texture2D" uid="uid://05hk30q8pqke" path="res://img/game/Player/Player Main/Swordsman_lvl1_attack_without_shadow.png" id="5_g7sef"]
-[ext_resource type="Script" uid="uid://cawtfpgdqo7oa" path="res://Game/object/Player/interaction_controler.gd" id="6_lwwyp"]
+[ext_resource type="Script" uid="uid://cawtfpgdqo7oa" path="res://Game/scr/interaction_controler.gd" id="6_lwwyp"]
 [ext_resource type="Texture2D" uid="uid://cdmo5pdmmiftg" path="res://img/game/Player/Swordsman_lvl1_Walk_without_shadow.png" id="7_wx652"]
 [ext_resource type="FontFile" uid="uid://bvm7osvol3nf" path="res://img/game/Player/MetalMania-Regular.ttf" id="8_w0i7s"]
+[ext_resource type="Script" uid="uid://drsk3ydejgwbc" path="res://Game/scr/sord_attacj.gd" id="9_g7sef"]
+[ext_resource type="Script" uid="uid://ckpwe04aufx8x" path="res://Game/scr/health_component.gd" id="10_gh37c"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2d2c6"]
 atlas = ExtResource("2_g3gv1")
@@ -1182,13 +1184,16 @@ radius = 36.01983
 [sub_resource type="CircleShape2D" id="CircleShape2D_g7l4w"]
 radius = 104.120125
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w0i7s"]
+
 [node name="Player" type="CharacterBody2D" unique_id=1968810887]
 script = ExtResource("1_nj1ay")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1483970244]
 scale = Vector2(7.63, 7.63)
 sprite_frames = SubResource("SpriteFrames_gg51g")
-animation = &"walk_left"
+animation = &"stand_atack_right"
+frame = 5
 
 [node name="Hittbox" type="CollisionShape2D" parent="." unique_id=526925071]
 position = Vector2(0, 47.785)
@@ -1198,7 +1203,8 @@ shape = SubResource("CircleShape2D_7b2eo")
 zoom = Vector2(0.435, 0.435)
 
 [node name="InteractionControler" type="Area2D" parent="." unique_id=516083423]
-collision_layer = 0
+collision_layer = 2
+collision_mask = 2
 script = ExtResource("6_lwwyp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionControler" unique_id=1989297845]
@@ -1207,6 +1213,7 @@ shape = SubResource("CircleShape2D_g7l4w")
 debug_color = Color(0.69413364, 0.49611992, 7.70092e-07, 0.41960785)
 
 [node name="Label" type="Label" parent="InteractionControler" unique_id=249572066]
+visible = false
 z_index = 100
 offset_left = -152.0
 offset_top = 69.0
@@ -1218,5 +1225,22 @@ text = "E to Interact "
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Hitbox_Sord" type="Area2D" parent="." unique_id=2074824522]
+position = Vector2(90.1, 0)
+scale = Vector2(9.01, 9.01)
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("9_g7sef")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox_Sord" unique_id=658214600]
+shape = SubResource("RectangleShape2D_w0i7s")
+debug_color = Color(0.8634364, 4.3317675e-07, 1.0588765e-06, 0.41960785)
+
+[node name="HealthComponent" type="Node2D" parent="." unique_id=1395727037]
+script = ExtResource("10_gh37c")
+
 [connection signal="area_entered" from="InteractionControler" to="InteractionControler" method="_on_area_entered"]
 [connection signal="area_exited" from="InteractionControler" to="InteractionControler" method="_on_area_exited"]
+[connection signal="area_entered" from="Hitbox_Sord" to="Hitbox_Sord" method="_on_area_entered"]
+[connection signal="area_exited" from="Hitbox_Sord" to="Hitbox_Sord" method="_on_area_exited"]

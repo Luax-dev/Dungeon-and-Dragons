@@ -1,16 +1,30 @@
 extends CharacterBody2D
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var hitbox_sord: Area2D = $Hitbox_Sord
 
 @export var speed : int = 600
 @export var direction = "right"
 @export var canMove = true
 @export var isMoving = false
 
+var is_attacking: bool = false
+var hitbox_sword_offset: Vector2
+
+
+func _ready() -> void:
+	
+	# Initialise hitbox_sword_offset 
+	hitbox_sword_offset = hitbox_sord.position
+
+	
+
 func _process(delta: float) -> void:
 	#print(direction)
+	
 	get_input()
 	if canMove: turn_player()
+	update_hitbox_sword_offset()
 	move_and_slide()
 	if Input.is_action_just_released("attack") :
 		attac()
@@ -45,6 +59,7 @@ func turn_player() -> void:
 	
 func attac() -> void:
 	canMove = false
+	is_attacking = true
 	if isMoving == false: animated_sprite_2d.play("stand_atack_" + str(direction))
 	elif isMoving: animated_sprite_2d.play("move_atack_" + str(direction))
 	
@@ -52,6 +67,23 @@ func attac() -> void:
 		print("Error player has no isMoving value")
 	await animated_sprite_2d.animation_finished
 	canMove = true
+	is_attacking = false
 	turn_player()
 
+
+func update_hitbox_sword_offset() -> void:
+	var x := hitbox_sword_offset.x
+	var y := hitbox_sword_offset.y
+
 	
+		
+	match direction:
+		"right":
+			hitbox_sord.position = Vector2(x, y)
+		"left":
+			hitbox_sord.position = Vector2(-x, y)
+		"up":
+			hitbox_sord.position = Vector2(y, -x)
+		"down":
+			hitbox_sord.position = Vector2(y, x)
+		

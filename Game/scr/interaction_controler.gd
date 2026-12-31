@@ -20,9 +20,7 @@ func _process(delta: float) -> void:
 		label.hide()
 
 func _on_area_entered(area: Area2D) -> void:
-	
-	if area.InteractAble:
-		InteractablesInRange.push_back(area)
+	InteractablesInRange.push_back(area)
 		
 
 

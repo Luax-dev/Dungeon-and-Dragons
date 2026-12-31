@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dc07bd8g120il"]
 
 [ext_resource type="Texture2D" uid="uid://cxipd2lndheod" path="res://img/game/objects/Barrel/JustBox-AllBox2.png" id="1_3sv3b"]
-[ext_resource type="Script" uid="uid://blg1nifm4ows1" path="res://Game/object/Barrel/barrel.gd" id="1_nwo14"]
+[ext_resource type="Script" uid="uid://blg1nifm4ows1" path="res://Game/scr/barrel.gd" id="1_nwo14"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nwo14"]
 atlas = ExtResource("1_3sv3b")
@@ -87,7 +87,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"bracking",
-"speed": 15.0
+"speed": 50.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -126,6 +126,8 @@ script/source = "extends CollisionShape2D
 "
 
 [node name="Barrel" type="Area2D" unique_id=1830298750]
+collision_layer = 4
+collision_mask = 4
 script = ExtResource("1_nwo14")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=800969293]
