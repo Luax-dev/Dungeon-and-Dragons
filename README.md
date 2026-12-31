@@ -19,3 +19,11 @@ Goals:
 - [ ] Story
 - [ ] Loot system
 - [ ] Boss fights 
+
+
+Hi, I'm from the future. I've been working on this game (and pixel art) for about 30 hours now, and I just realized that I've done pretty much everything wrong.
+My entire game could crash at the slightest thing, haha.
+
+So I’ve decided to watch a YouTube series and follow along with the coding to build a solid foundation.
+
+Everything in the “Try2” folder is from my second attempt. The rules and goals, however, remain the same.

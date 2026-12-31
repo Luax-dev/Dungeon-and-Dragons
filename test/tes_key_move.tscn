@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ci7qon2lwi7x0"]
 
-[ext_resource type="Texture2D" uid="uid://7vjkbyod1hfl" path="res://icon.svg" id="1_u4qh3"]
+[ext_resource type="Texture2D" uid="uid://7vjkbyod1hfl" path="res://img/icon.svg" id="1_u4qh3"]
 [ext_resource type="Script" uid="uid://drvs32rlr4upt" path="res://test/test_key_move.gd" id="2_kt832"]
 
 [node name="tes_key_move" type="Node2D" unique_id=296147936]

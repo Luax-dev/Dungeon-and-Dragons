@@ -13,7 +13,7 @@ config_version=5
 config/name="Dungons and Dragons"
 run/main_scene="uid://ci7qon2lwi7x0"
 config/features=PackedStringArray("4.8", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="res://img/icon.svg"
 
 [display]
 
