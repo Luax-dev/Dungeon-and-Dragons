@@ -290,9 +290,11 @@ joypads/ignore_joypad_on_unfocused_application=true
 
 2d_render/layer_1="Interac"
 2d_render/layer_2="Bracke"
-2d_physics/layer_1="Solid"
+2d_physics/layer_1="World"
 2d_physics/layer_2="Interactable"
 2d_physics/layer_3="Atack"
+2d_physics/layer_4="Player"
+2d_physics/layer_5="Enemy"
 
 [physics]
 
